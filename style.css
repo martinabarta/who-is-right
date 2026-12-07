@@ -1,0 +1,449 @@
+:root {
+    --bg-color: #F4F5F7;
+    --card-bg: #FFFFFF;
+    --text-main: #1F2937;
+    --text-muted: #6B7280;
+    --p1-color:#EC4899; /* Rosa/Corallo moderno */
+    --p2-color: #6366F1; /* Indaco moderno */ 
+    --border-color: #E5E7EB;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+}
+
+.logo-area h1 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.subtitle {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+#config-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+}
+#config-btn:hover { transform: rotate(45deg); }
+
+/* Pannello Config */
+.hidden { display: none !important; }
+#settings-panel {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.setting-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.setting-group label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+#settings-panel input {
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    outline: none;
+}
+#settings-panel input:focus { border-color: var(--text-main); }
+
+#settings-panel button {
+    background: var(--text-main);
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+/* Intro Card */
+.intro-card {
+    background: #EEF2FF;
+    border: 1px solid #C7D2FE;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: #3730A3;
+}
+
+/* Scoreboard */
+.scoreboard {
+    display: flex;
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+}
+
+.player {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+}
+
+.avatar-badge {
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+}
+
+.player.p1 .p-name { color: var(--p1-color); }
+.player.p2 .p-name { color: var(--p2-color); }
+
+.p-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.score {
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-top: 2px;
+}
+
+.vs {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    padding: 0 10px;
+}
+
+/* Barra Tiro alla Fune */
+.tug-of-war {
+    display: flex;
+    height: 12px;
+    background: var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.bar-side {
+    height: 100%;
+    transition: width 0.4s ease;
+}
+
+.p1-bar { background-color: var(--p1-color); width: 50%; }
+.p2-bar { background-color: var(--p2-color); width: 50%; }
+
+/* Action Card */
+.action-card {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.action-card h2 {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+#reason-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+#reason-input:focus { border-color: var(--text-main); }
+
+.button-group {
+    display: flex;
+    gap: 10px;
+}
+
+.win-btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: transform 0.1s;
+}
+.win-btn:active { transform: scale(0.97); }
+.p1-btn { background-color: var(--p1-color); }
+.p2-btn { background-color: var(--p2-color); }
+
+/* Cronologia a scomparsa */
+.history-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.toggle-history-btn {
+    width: 100%;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 12px 15px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.history-container {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 15px;
+    max-height: 300px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.day-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.day-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 3px;
+}
+
+.history-item {
+    background: var(--bg-color);
+    padding: 10px 12px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+}
+
+.history-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* Stile aggiornato per il testo nella cronologia */
+.history-reason {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text-main);
+}
+
+.history-subreason {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 1px;
+    font-style: italic;
+}
+
+.history-time { font-size: 0.7rem; color: var(--text-muted); }
+
+.history-winner {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+.winner-p1 { background: rgba(99, 102, 241, 0.15); color: var(--p1-color); }
+.winner-p2 { background: rgba(236, 72, 153, 0.15); color: var(--p2-color); }
+
+.empty-msg {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    padding: 15px;
+}
+
+/* Stile per il pulsante elimina nella cronologia */
+.delete-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    opacity: 0.4;
+    transition: opacity 0.2s, transform 0.2s;
+    padding: 4px;
+}
+
+.delete-btn:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.history-item-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Stile per il selettore data nel form */
+.date-picker-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.date-picker-group label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+#battle-date {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    outline: none;
+    background: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Space Grotesk', sans-serif;
+}
+#battle-date:focus { border-color: var(--text-main); }
+
+.day-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.day-winner-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 12px;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.day-tie {
+    background: var(--border-color);
+    color: var(--text-muted);
+}
+
+/* Allineamento icona + nome nelle impostazioni */
+.profile-row {
+    display: flex;
+    gap: 10px;
+}
+
+.icon-group {
+    width: 70px;
+}
+
+.icon-group input {
+    text-align: center;
+    font-size: 1.2rem !important;
+}
+
+.name-group {
+    flex: 1;
+}
+
+/* Stile per il pallino centrale nella barra */
+.tug-of-war {
+    position: relative; /* Necessario per posizionare il pallino in mezzo */
+}
+
+.tug-pin {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 18px;
+    height: 18px;
+    background-image: linear-gradient(90deg, var(--p1-color) 50%, var(--p2-color) 50%);
+    border-radius: 50%;
+    z-index: 2;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    transition: left 0.4s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tug-pin::after {
+    content: "";
+    width: 12px;
+    height: 12px;
+    background-color: #FFFFFF;
+    border-radius: 50%;
+}

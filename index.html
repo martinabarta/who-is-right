@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi ha ragione?</title>
+    
+    <!-- Collegamenti per PWA e Icona -->
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+    <link rel="manifest" href="manifest.json">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Header & Configurazione -->
+        <header>
+            <div class="logo-area">
+                <h1>CHI HA RAGIONE?</h1>
+                <span class="subtitle">Perché avere l'ultima parola non basta mai.</span>
+            </div>
+            <button id="config-btn" title="Impostazioni">⚙️</button>
+        </header>
+
+        <!-- Pannello Impostazioni / Profilo / Cloud -->
+        <div id="settings-panel" class="hidden">
+            <h3>⚙️ Configurazione & Profili</h3>
+            <div class="profile-row">
+                <div class="setting-group icon-group">
+                    <label>Icona 1</label>
+                    <input type="text" id="p1-icon-input" maxlength="2" placeholder="👑">
+                </div>
+                <div class="setting-group name-group">
+                    <label>Nome Giocatore 1</label>
+                    <input type="text" id="p1-name-input" placeholder="Es. Martina">
+                </div>
+            </div>
+            <div class="profile-row">
+                <div class="setting-group icon-group">
+                    <label>Icona 2</label>
+                    <input type="text" id="p2-icon-input" maxlength="2" placeholder="🦖">
+                </div>
+                <div class="setting-group name-group">
+                    <label>Nome Giocatore 2</label>
+                    <input type="text" id="p2-name-input" placeholder="Es. Lorenzo">
+                </div>
+            </div>
+            <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 5px 0;">
+            <div class="setting-group">
+                <label>JSONBin ID</label>
+                <input type="text" id="bin-id" placeholder="ID del Bin">
+            </div>
+            <div class="setting-group">
+                <label>JSONBin Master Key</label>
+                <input type="text" id="api-key" placeholder="X-Master-Key">
+            </div>
+            <button id="save-config">Salva Modifiche</button>
+        </div>
+
+        <!-- Intro ironica (visibile se prima volta) -->
+        <div id="intro-card" class="intro-card hidden">
+            <p>👋 <strong>Perché esiste questa app?</strong> Dal primo giorno cataloghiamo le discussioni più assurde e inutili della nostra storia. Questo è il registro ufficiale per decretare chi ha ragione (Spoiler: solitamente ha ragione chi sa prendere per la gola l'altro).</p>
+        </div>
+
+        <!-- Tabellone Punteggi con Avatar -->
+        <div class="scoreboard">
+            <div class="player p1">
+                <div id="p1-display-icon" class="avatar-badge">👑</div>
+                <span id="p1-display-name" class="p-name">Io</span>
+                <span id="p1-score" class="score">0</span>
+            </div>
+            <div class="vs">VS</div>
+            <div class="player p2">
+                <div id="p2-display-icon" class="avatar-badge">🦖</div>
+                <span id="p2-display-name" class="p-name">Lui</span>
+                <span id="p2-score" class="score">0</span>
+            </div>
+        </div>
+
+        <!-- Barra Tiro alla Fune con Pallino Centrale -->
+        <div class="tug-of-war">
+            <div id="bar-p1" class="bar-side p1-bar"></div>
+            <div class="tug-pin"></div>
+            <div id="bar-p2" class="bar-side p2-bar"></div>
+        </div>
+
+        <!-- Form per aggiungere un punto (presente o passato) -->
+        <div class="action-card">
+            <h2>Chi l'ha vinta stavolta? 📝</h2>
+            <input type="text" id="reason-input" placeholder="Motivo del dibattito...">
+            
+            <div class="date-picker-group">
+                <label for="battle-date">Quando è successo?</label>
+                <input type="date" id="battle-date">
+            </div>
+
+            <div class="button-group">
+                <button id="btn-p1" class="win-btn p1-btn">Ha ragione <span class="name-target-1">Io</span></button>
+                <button id="btn-p2" class="win-btn p2-btn">Ha ragione <span class="name-target-2">Lui</span></button>
+            </div>
+        </div>
+
+        <!-- Sezione Cronologia a scomparsa -->
+        <div class="history-section">
+            <button id="toggle-history" class="toggle-history-btn">
+                <span>📜 Apri archivio delle vittorie passate</span>
+                <span id="history-arrow">▼</span>
+            </button>
+            <div id="history-container" class="history-container hidden">
+                <div id="history-list">
+                    <p class="empty-msg">Nessuna vittoria registrata... pace in corso! 🕊️</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
