@@ -23,7 +23,6 @@ const binInput = document.getElementById("bin-id");
 const keyInput = document.getElementById("api-key");
 const p1NameInput = document.getElementById("p1-name-input");
 const p2NameInput = document.getElementById("p2-name-input");
-const introCard = document.getElementById("intro-card");
 
 const p1ScoreEl = document.getElementById("p1-score");
 const p2ScoreEl = document.getElementById("p2-score");
@@ -51,10 +50,9 @@ const tugPin = document.querySelector(".tug-pin");
 const oggiString = new Date().toISOString().split('T')[0];
 battleDateInput.value = oggiString;
 
-// Stato iniziale pannello config e intro
+// Stato iniziale pannello config
 if(!BIN_ID || !API_KEY) {
     settingsPanel.classList.remove("hidden");
-    introCard.classList.remove("hidden");
 }
 
 binInput.value = BIN_ID;
@@ -80,7 +78,6 @@ saveConfigBtn.addEventListener("click", () => {
     localStorage.setItem("battle_api_key", API_KEY);
     
     settingsPanel.classList.add("hidden");
-    introCard.classList.add("hidden");
     saveData();
     updateUI();
 });

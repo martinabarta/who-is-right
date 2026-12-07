@@ -62,11 +62,6 @@
             <button id="save-config">Salva Modifiche</button>
         </div>
 
-        <!-- Intro ironica (visibile se prima volta) -->
-        <div id="intro-card" class="intro-card hidden">
-            <p>👋 <strong>Perché esiste questa app?</strong> Dal primo giorno cataloghiamo le discussioni più assurde e inutili della nostra storia. Questo è il registro ufficiale per decretare chi ha ragione (Spoiler: solitamente ha ragione chi sa prendere per la gola l'altro).</p>
-        </div>
-
         <!-- Tabellone Punteggi con Avatar -->
         <div class="scoreboard">
             <div class="player p1">
@@ -120,5 +115,10 @@
     </div>
 
     <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js');
+        }
+</script>
 </body>
 </html>
