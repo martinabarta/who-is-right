@@ -3,7 +3,7 @@ let API_KEY = localStorage.getItem("battle_api_key") || "";
 
 let appData = {
     p1Name: "Martina",
-    p2Name: "Lorenzo",
+    p2Name: "Riccardo",
     p1Icon: "👑",
     p2Icon: "🦖",
     battles: []
